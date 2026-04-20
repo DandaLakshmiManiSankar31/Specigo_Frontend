@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Biopsy Report Entry"
+version = "1.0.0"
+id = "artifacts/biopsy-report"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23673
+
+[services.development]
+run = "pnpm --filter @workspace/biopsy-report run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/biopsy-report", "run", "build" ]
+publicDir = "artifacts/biopsy-report/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23673"
+BASE_PATH = "/"
