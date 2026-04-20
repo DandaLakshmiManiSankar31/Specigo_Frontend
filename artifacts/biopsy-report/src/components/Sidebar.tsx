@@ -30,17 +30,19 @@ export default function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <div className={`bg-white border-r border-gray-200 flex flex-col transition-all duration-200 ${collapsed ? "w-14" : "w-48"}`}>
-      <div className="flex items-center justify-between p-3 border-b border-gray-100">
+    <div
+      className={`flex flex-col transition-all duration-200 ${collapsed ? "w-14" : "w-48"}`}
+      style={{ background: "#1c2340" }}
+    >
+      <div className="flex items-center justify-between px-3 py-3 border-b border-white/10">
         {!collapsed && (
           <div className="flex items-center gap-1">
-            <span className="text-[#6d4fc7] font-bold text-lg leading-none">theranize</span>
-            <sup className="text-[10px] text-gray-400 font-normal">TM</sup>
+            <TheranizeLogo />
           </div>
         )}
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="p-1 rounded hover:bg-gray-100 text-gray-500"
+          className="p-1 rounded text-white/50 hover:text-white hover:bg-white/10"
         >
           <ChevronRight className={`w-4 h-4 transition-transform ${collapsed ? "" : "rotate-180"}`} />
         </button>
@@ -51,20 +53,43 @@ export default function Sidebar() {
             key={item.label}
             className={`w-full flex items-center gap-2.5 px-3 py-2 text-left text-sm transition-colors ${
               item.active
-                ? "bg-[#f0edfc] text-[#6d4fc7] font-medium border-r-2 border-[#6d4fc7]"
-                : "text-gray-600 hover:bg-gray-50"
+                ? "bg-[#00bcd4]/20 text-[#00bcd4] border-r-2 border-[#00bcd4]"
+                : "text-white/60 hover:text-white hover:bg-white/5"
             }`}
           >
-            <item.icon className={`w-4 h-4 flex-shrink-0 ${item.active ? "text-[#6d4fc7]" : "text-gray-500"}`} />
+            <item.icon className={`w-4 h-4 flex-shrink-0 ${item.active ? "text-[#00bcd4]" : "text-white/50"}`} />
             {!collapsed && (
               <>
                 <span className="flex-1 truncate">{item.label}</span>
-                {item.hasChildren && <ChevronRight className="w-3 h-3 text-gray-400" />}
+                {item.hasChildren && <ChevronRight className="w-3 h-3 text-white/30" />}
               </>
             )}
           </button>
         ))}
       </nav>
+    </div>
+  );
+}
+
+function TheranizeLogo() {
+  return (
+    <div className="flex items-center gap-1.5">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="6" fill="url(#grad)" />
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#a855f7" />
+            <stop offset="100%" stopColor="#6366f1" />
+          </linearGradient>
+        </defs>
+        <text x="6" y="23" fontFamily="Georgia, serif" fontSize="18" fontWeight="bold" fill="white">t</text>
+      </svg>
+      <div className="flex items-start">
+        <span className="text-white font-bold text-base leading-none tracking-tight" style={{ fontFamily: "'Georgia', serif", letterSpacing: "-0.5px" }}>
+          theranize
+        </span>
+        <sup className="text-white/40 text-[8px] ml-0.5 mt-0.5">TM</sup>
+      </div>
     </div>
   );
 }
